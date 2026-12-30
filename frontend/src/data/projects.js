@@ -1,7 +1,258 @@
 export const projects = [
   {
+  id: "interviewos",
+  number: "01",
+  name: "InterviewOS",
+  tagline: "AI-Powered Real-Time Voice Interview Agent",
+  category: ["Generative AI", "Full Stack", "Voice AI"],
+
+  icon: "mic",
+
+  description:
+    "An AI-powered voice interview platform that simulates real-world interviews through natural, two-way voice conversations. Built with React.js, Node.js, ElevenLabs, and Groq, InterviewOS generates dynamic interview questions, maintains conversational context, and evaluates candidate responses using Generative AI.",
+
+  tech: [
+    "React.js",
+    "Node.js",
+    "Express.js",
+    "GroqCloud",
+    "ElevenLabs",
+    "Speech-to-Text",
+    "Text-to-Speech",
+    "LLM",
+    "REST API",
+  ],
+
+  features: [
+    "Real-Time Voice Interviews",
+    "AI-Powered Interview Agent",
+    "Dynamic Question Generation",
+    "Speech-to-Text Conversion",
+    "Natural AI Voice Responses",
+    "Context-Aware Conversations",
+    "AI-Based Response Evaluation",
+    "Interactive Interview Experience",
+    "End-to-End Voice AI Pipeline",
+  ],
+
+  github: "https://github.com/aryanraj13/InterviewOS",
+  liveUrl: "https://interviewos-iota-three.vercel.app/",
+
+  image: "/i1.png",
+
+  architecture: {
+    title: "How InterviewOS works",
+
+    description:
+      "An end-to-end conversational voice AI system where candidates interact with an intelligent interview agent through a React frontend. The Node.js backend orchestrates speech recognition, LLM inference, conversational context management, and speech synthesis to deliver an interactive and context-aware interview experience.",
+
+    nodes: [
+      {
+        id: "user",
+        name: "Candidate",
+        type: "Client",
+        icon: "user",
+        layer: "top",
+
+        description:
+          "Candidates interact with the AI interviewer through natural voice conversations, listen to dynamically generated interview questions, and provide spoken responses throughout the interview session.",
+      },
+
+      {
+        id: "frontend",
+        name: "React.js",
+        type: "Frontend",
+        icon: "code",
+        layer: "middle",
+
+        description:
+          "The React frontend provides the interactive interview interface, captures microphone input, manages interview interactions, displays conversational information, and plays AI-generated audio responses.",
+      },
+
+      {
+        id: "backend",
+        name: "Node.js + Express",
+        type: "Backend",
+        icon: "code",
+        layer: "bottom",
+
+        description:
+          "The Node.js and Express backend orchestrates the voice AI pipeline, handles API communication, manages interview context, and coordinates speech recognition, LLM inference, and speech synthesis services.",
+      },
+
+      {
+        id: "stt",
+        name: "ElevenLabs STT",
+        type: "Speech Recognition",
+        icon: "mic",
+        layer: "bottom",
+
+        description:
+          "ElevenLabs Speech-to-Text converts the candidate's spoken responses into textual transcripts that can be processed by the AI interview agent.",
+      },
+
+      {
+        id: "groq",
+        name: "GroqCloud",
+        type: "LLM Inference",
+        icon: "llm",
+        layer: "bottom",
+
+        description:
+          "GroqCloud provides low-latency LLM inference for understanding candidate responses, generating relevant interview questions, producing contextual follow-up questions, and evaluating answers.",
+      },
+
+      {
+        id: "context",
+        name: "Conversation Manager",
+        type: "Context Management",
+        icon: "database",
+        layer: "bottom",
+
+        description:
+          "The conversation management layer maintains interview history, previous questions, and candidate responses, allowing the AI interviewer to generate context-aware questions and maintain conversational continuity.",
+      },
+
+      {
+        id: "tts",
+        name: "ElevenLabs TTS",
+        type: "Speech Synthesis",
+        icon: "volume-2",
+        layer: "bottom",
+
+        description:
+          "ElevenLabs Text-to-Speech converts AI-generated interview questions and responses into natural-sounding speech, enabling a realistic two-way voice conversation.",
+      },
+
+      {
+        id: "evaluation",
+        name: "AI Evaluation Engine",
+        type: "Response Analysis",
+        icon: "ai",
+        layer: "bottom",
+
+        description:
+          "The AI evaluation layer analyzes candidate responses using the available interview context to generate meaningful feedback and assess interview performance.",
+      },
+    ],
+
+    connections: [
+      {
+        from: "user",
+        to: "frontend",
+        label: "voice interaction",
+      },
+
+      {
+        from: "frontend",
+        to: "backend",
+        label: "audio + API requests",
+      },
+
+      {
+        from: "backend",
+        to: "stt",
+        label: "speech recognition",
+      },
+
+      {
+        from: "stt",
+        to: "groq",
+        label: "transcribed response",
+      },
+
+      {
+        from: "backend",
+        to: "context",
+        label: "conversation history",
+      },
+
+      {
+        from: "context",
+        to: "groq",
+        label: "contextual information",
+      },
+
+      {
+        from: "groq",
+        to: "tts",
+        label: "generated response",
+      },
+
+      {
+        from: "tts",
+        to: "frontend",
+        label: "AI voice playback",
+      },
+
+      {
+        from: "groq",
+        to: "evaluation",
+        label: "response evaluation",
+      },
+    ],
+
+    final: {
+      id: "interview",
+      name: "AI-Powered Voice Interview",
+      type: "Output",
+      icon: "ai",
+
+      description:
+        "The complete voice AI pipeline enables candidates to participate in natural, context-aware interviews with dynamically generated questions, realistic AI voice responses, and intelligent performance evaluation.",
+    },
+
+    finalLabel:
+      "candidate speech → STT → LLM inference → TTS → AI voice response",
+  },
+
+  media: [
+    {
+      src: "/i1.png",
+
+      desc:
+        "InterviewOS features a modern and responsive interface designed to provide an accessible AI-powered interview experience. The platform combines Generative AI and conversational voice technology to help candidates practice interviews through natural interactions with an intelligent virtual interviewer.",
+    },
+
+    {
+      src: "/i2.png",
+
+      desc:
+        "The interview preparation experience allows candidates to initiate an AI-powered interview session. InterviewOS uses contextual information to generate relevant questions and create an interactive interview experience rather than relying on a predefined list of questions.",
+    },
+
+    {
+      src: "/i3.png",
+
+      desc:
+        "The interactive interview interface enables real-time, two-way voice communication between the candidate and the AI interviewer. Candidates can respond naturally through their microphone while the system processes spoken responses and generates contextual interview questions.",
+    },
+
+    {
+      src: "/i4.png",
+
+      desc:
+        "InterviewOS integrates ElevenLabs Speech-to-Text and Text-to-Speech technologies to power its end-to-end voice AI pipeline. Candidate speech is converted into text for LLM processing, while AI-generated responses are synthesized into natural-sounding audio to simulate a realistic interview conversation.",
+    },
+
+    {
+      src: "/i5.png",
+
+      desc:
+        "The platform leverages GroqCloud for low-latency LLM inference and context-aware question generation. By maintaining conversational history and previous candidate responses, the AI interviewer can generate relevant follow-up questions and adapt the interview dynamically.",
+    },
+
+    {
+      src: "/i6.png",
+
+      desc:
+        "InterviewOS incorporates AI-based response evaluation to analyze candidate answers and generate meaningful interview feedback. The evaluation functionality helps candidates understand their performance, identify areas for improvement, and prepare more effectively for real-world interviews.",
+    },
+  ],
+},
+  {
     id: "movie-discovery",
-    number: "01",
+    number: "02",
     name: "Movie Discovery App",
     tagline: "Cross-Platform Movie Discovery & Trending Platform",
     category: ["Mobile Development", "Full Stack"],
