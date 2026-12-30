@@ -24,15 +24,12 @@ export const projects = [
   ],
 
   features: [
-    "Real-Time Voice Interviews",
     "AI-Powered Interview Agent",
     "Dynamic Question Generation",
     "Speech-to-Text Conversion",
     "Natural AI Voice Responses",
     "Context-Aware Conversations",
     "AI-Based Response Evaluation",
-    "Interactive Interview Experience",
-    "End-to-End Voice AI Pipeline",
   ],
 
   github: "https://github.com/aryanraj13/InterviewOS",
